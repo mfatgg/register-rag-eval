@@ -1,0 +1,24 @@
+# Day 7 LangGraph variant (2026-12-18): the day-4 venv plus LangGraph.
+# Installed with uv into work/venv-day3/env (gitignored), wheels only; only added packages,
+# no day-3/4 pin changed (uv pip freeze before/after).
+-r requirements-day4.txt
+distro==1.9.0
+httpcore==1.0.9
+httpx==0.29.0
+jsonpatch==1.49
+jsonpointer==3.12
+langchain-core==1.9.5
+langchain-protocol==0.0.22
+langgraph==1.3.4
+langgraph-checkpoint==4.4.1
+langgraph-prebuilt==1.1.3
+langgraph-sdk==0.4.17
+langsmith==0.18.0
+meteorjson==3.13.0
+ormsgpack==1.13.1
+requests-toolbelt==1.0.0
+tenacity==9.2.1
+uuid-utils==1.3.0
+websockets==17.4
+xxhash==4.1.0
+zstandard==0.26.0

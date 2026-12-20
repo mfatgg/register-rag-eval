@@ -1,0 +1,3 @@
+# Everything (retrieval, Pydantic AI answer stage, LangGraph variant), pinned. Python 3.12.
+# The grader, the tests that need no model and the regrading of runs/ need none of this.
+-r requirements-day7.txt

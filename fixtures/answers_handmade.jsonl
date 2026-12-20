@@ -1,0 +1,13 @@
+{"id": "q001", "answer": {"address": 842, "type": "int16", "scale": "1", "unit": "W"}, "retrieved": ["noise chunk", "com.victronenergy.system | Battery Power | 842 | int16 | 1 | /Dc/Battery/Power | W"], "seconds": 1.0, "cost_usd": 0.002}
+{"id": "q002", "answer": {"address": "215", "type": "INT16", "scale": "100.0", "unit": " % "}, "seconds": 3.0, "cost_usd": 0.004}
+{"id": "q003", "answer": {"address": 281, "type": "uint16", "scale": "10", "unit": "Ah"}}
+{"id": "q004", "answer": {"address": 3726, "type": "uint16", "scale": 1, "unit": "W"}, "retrieved": ["com.victronenergy.solarcharger | /Pv/3/P | 3726"]}
+{"id": "q010", "answer": {"address": 3, "type": "uint16", "scale": "a_sf", "unit": "A"}}
+{"id": "q012", "answer": {"address": 44, "type": "float32", "scale": "none", "unit": "C"}}
+{"id": "q013", "answer": null}
+{"id": "q018", "answer": null}
+{"id": "q019", "answer": {"address": 290, "type": "uint16", "scale": "100", "unit": "V DC"}}
+{"id": "q055", "answer": {"address": 11, "type": "uint16", "scale": "SoC_SF", "unit": "%"}}
+{"id": "q057", "answer": {"address": 12, "type": "int16", "scale": "10", "unit": "W"}}
+{"id": "q060", "answer": {"address": 258, "type": "int16", "scale": "1", "unit": "W"}}
+{"id": "q062", "answer": {"address": 96, "type": "int32", "scale": "1", "unit": "W"}}
