@@ -16,7 +16,7 @@ try:
     import azure.identity  # noqa: F401
     import langgraph  # noqa: F401
 except ModuleNotFoundError:
-    raise unittest.SkipTest("needs the Azure venv (requirements-azure.txt)")
+    raise unittest.SkipTest("needs the Azure venv (requirements-azure.txt)") from None
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
