@@ -6,7 +6,7 @@ I built and evaluated a retrieval-augmented question-answering demo over Modbus 
 
 Stack: Python 3.12, hybrid retrieval (fastembed `bge-small-en-v1.5` dense vectors plus BM25 in SQLite, reciprocal-rank fusion), Pydantic AI with a typed answer and a deterministic validator, Claude Haiku 5.5, a LangGraph variant of the answer stage measured against the plain one, and the standard library for everything else. All runs are stored (redacted, see below), so every number here can be regraded without an API key.
 
-This is a demo built and measured over about a week, not a production system.
+This is a demo built and measured over about a week, not a production system. The write-up: [Grading a RAG system against frozen ground truth (part 1)](https://asknau.com/en/tech-blog/2026/12/20/grading-rag-against-ground-truth/).
 
 ## How it works
 
