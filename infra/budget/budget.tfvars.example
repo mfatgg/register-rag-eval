@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (gitignored) and fill in. No secrets here, but keep the real
+# file out of git.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+budget_amount   = 20                 # in the billing currency (EUR for a German account)
+alert_email     = "you@example.com"

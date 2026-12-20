@@ -1,3 +1,11 @@
 work/
 __pycache__/
+# Terraform (AZURE.md): state and real variable files never go to git
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
+!infra/**/*.tfvars.example
+infra/**/*.tfplan
+infra/**/crash.log
 .venv/

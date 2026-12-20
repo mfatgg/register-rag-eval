@@ -1,0 +1,10 @@
+# No trailing slashes: az acr build's parser did not apply "work/" (2026-12-20).
+work
+infra
+attic
+spikes
+fixtures
+tests
+**/__pycache__
+*.md
+.gitignore

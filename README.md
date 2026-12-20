@@ -6,7 +6,7 @@ I built and evaluated a retrieval-augmented question-answering demo over Modbus 
 
 Stack: Python 3.12, hybrid retrieval (fastembed `bge-small-en-v1.5` dense vectors plus BM25 in SQLite, reciprocal-rank fusion), Pydantic AI with a typed answer and a deterministic validator, Claude Haiku 5.5, a LangGraph variant of the answer stage measured against the plain one, and the standard library for everything else. All runs are stored (redacted, see below), so every number here can be regraded without an API key.
 
-This is a demo built and measured over about a week, not a production system. The write-up: [Grading a RAG system against frozen ground truth (part 1)](https://asknau.com/en/tech-blog/2026/12/20/grading-rag-against-ground-truth/).
+This is a demo built and measured over about a week, not a production system. The write-ups: [part 1](https://asknau.com/en/tech-blog/2026/12/20/grading-rag-against-ground-truth/) (the local pipeline) and [part 2](https://asknau.com/en/tech-blog/2026/12/20/rag-eval-on-azure/) (the same grader on Azure AI Search and Azure OpenAI, deployed with Terraform; details in `AZURE.md`).
 
 ## How it works
 
@@ -137,6 +137,10 @@ python -I answer.py stub work/day8-sma/hybrid-filter.jsonl questions.jsonl --sou
 
 `answer.py haiku …` (or `graph.py haiku …`) calls Claude through an Anthropic sign-in (`ANTHROPIC_API_KEY`, or `ant auth login`) and costs about USD 0.02 per run of 69 questions; `--max-usd` caps each run. `faults.py` writes the oracle, gold_removed and noisy retrieval files. The index and the retrieval rebuilt from scratch were byte-identical to the stored ones.
 
+## Run it on Azure
+
+Part 2 runs the 38 Victron questions with Azure AI Search (hybrid) and Azure OpenAI (`gpt-5.4-mini`, EU Data Zone), from a laptop or as a Container Apps job, with no keys (Entra ID and a managed identity). Result: 31 and 32 of 33 fully correct (Pydantic AI, LangGraph), 5 of 5 "not found", no confident-wrong answer, USD 0.10 to 0.13 per 100 questions. Terraform, deploy steps, timings and the three deploy errors `terraform validate` did not catch: `AZURE.md`.
+
 ## Files
 
 | File | What it does |
@@ -155,7 +159,9 @@ python -I answer.py stub work/day8-sma/hybrid-filter.jsonl questions.jsonl --sou
 | `grade.py` | the grader: field matches, abstention, confident-wrong, hit@k, one cause label per error |
 | `redact.py` | redacted run files and their restoration from an index or from the documents |
 | `audit.py` | offline replays over the stored runs: validator, cause labels, truth sample, cost arithmetic, grader mutation test |
-| `runs/` | the 18 paid answer runs, redacted |
+| `azure_search.py`, `azure_eval.py` | Azure AI Search index and hybrid queries (REST, standard library), Azure OpenAI model and embeddings for the same answer stage; `index`, `retrieve`, `answer`, `all` |
+| `infra/`, `Dockerfile` | Terraform for the budget and the Azure stack; the job image |
+| `runs/` | the 18 paid answer runs of part 1, redacted |
 | `notes/` | the lab notes: the rules set before each day's runs, results, audit |
 
 ## Limits
@@ -166,11 +172,10 @@ python -I answer.py stub work/day8-sma/hybrid-filter.jsonl questions.jsonl --sou
 - Retrieval covers 8 of the 9 SunSpec models asked about; model 802 is in neither vendor document, so its 4 questions can only be "not found".
 - Cause labels are rule-based. A different rule for SMA's glued unit text would move a few errors between `model_error` and `document_vs_standard`.
 - One model family was measured in depth (Claude Haiku 5.5; Sonnet once on day 4). No local LLM.
-- Everything runs locally from files; there is no service, API, authentication or monitoring.
+- Part 1 runs locally from files. The Azure variant (part 2) covers only the 38 Victron questions, one run per row; it is a deployable demo, not a service with an API, monitoring or alerting beyond the budget.
 
 ## What I would do next
 
-- Run the same questions and grader against a managed hybrid search service instead of the local SQLite index, with the infrastructure in code.
 - Repeat every condition five times to put a real interval on each number instead of a range of one to three runs.
 - Add a reranker and a second embedding model, and measure them against the day-5 retrieval rule.
 - Report a second score against the vendor documents, so a faithful answer to a deviating document counts as right in that view.
